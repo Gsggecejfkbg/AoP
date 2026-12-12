@@ -1,13 +1,15 @@
-def split_seconds(total):
-    if total < 0:
-        raise ValueError("Кількість секунд не може бути від'ємною")
-    return total // 60, total % 60
+def final_price(price, discount_percent):
+    if price < 0 or not (0 <= discount_percent <= 100):
+        raise ValueError("Некоректні дані")
+    discount = price * discount_percent / 100
+    return price - discount
 
 
 def main():
-    total_seconds = int(input())
-    minutes, seconds = split_seconds(total_seconds)
-    print(f"{total_seconds} с = {minutes} хв {seconds} с")
+    price = float(input())
+    discount_percent = float(input())
+    total = final_price(price, discount_percent)
+    print(f"До сплати: {total:.2f}")
 
 
 if __name__ == "__main__":
